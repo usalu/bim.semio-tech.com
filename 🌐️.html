@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>semio · bim</title>
+    <link rel="icon" href="./🛡️favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./🔖️favicon.ico" sizes="any" />
+    <script>(function(){var last="";function sync(){var vv=window.visualViewport;var h=vv&&vv.height>0?vv.height:window.innerHeight;if(!(h>0)||!isFinite(h))return;var px=Math.round(h)+"px";if(px===last)return;last=px;document.documentElement.style.setProperty("--ui-available-height",px)}sync();var vv=window.visualViewport;if(vv&&vv.addEventListener){vv.addEventListener("resize",sync);vv.addEventListener("scroll",sync)}window.addEventListener("resize",sync);window.addEventListener("orientationchange",sync)})();</script>
+    <style>html{color-scheme:light dark}html,body,#root{height:var(--ui-available-height,100dvh);margin:0}body{background-color:#f7f3e3;color:#001117}html.dark body{background-color:#001117;color:#f7f3e3}html:not([data-semio-styled]) body{visibility:hidden}</style>
+    <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
+    <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
+    <script type="module">
+      await (async function startPage(window, texts, load) {
+  const { navigator, document, location, console } = window, store = navigator.serviceWorker, within = (promise) => Promise.race([promise, new Promise((resolve) => window.setTimeout(resolve, 4000))]);
+  if (store)
+    try {
+      await store.register("/storage-worker.js", { scope: "/" });
+      await within(store.ready);
+      navigator.storage?.persist?.().catch(() => {});
+      if (!store.controller)
+        await within(new Promise((resolve) => store.addEventListener("controllerchange", resolve, { once: !0 })));
+    } catch (error) {
+      console.error("[site] documents cannot be kept in this browser", error);
+    }
+  const kept = Boolean(store?.controller);
+  try {
+    const session = window.sessionStorage;
+    if (kept)
+      session.removeItem("semio.site.reloaded");
+    else if (!session.getItem("semio.site.reloaded")) {
+      session.setItem("semio.site.reloaded", "1");
+      if (session.getItem("semio.site.reloaded") === "1")
+        return location.reload();
+    }
+  } catch {}
+  const wanted = (navigator.languages ?? []).map((language) => language.slice(0, 2).toLowerCase()).find((language) => language === "en" || language === "de"), languages = wanted ? [wanted] : ["en", "de"], element = (tag, attributes, text) => {
+    const made = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes))
+      made.setAttribute(name, value);
+    if (text !== void 0)
+      made.textContent = text;
+    return made;
+  }, joined = (copy) => languages.map((language) => copy[language]).join(" \xB7 "), box = "position:fixed;z-index:2147483647;bottom:0.5rem;max-width:min(40rem,calc(100vw - 1rem));box-sizing:border-box;padding:0.5rem 0.75rem;border:2px solid CanvasText;background:Canvas;color:CanvasText;font:14px/1.4 system-ui,sans-serif";
+  if (!kept) {
+    const notice = element("div", { role: "alert", style: `${box};left:0.5rem` }), dismiss = element("button", { type: "button", style: "font:inherit;padding:0.25rem 0.75rem" }, joined(texts.dismiss));
+    for (const language of languages)
+      notice.appendChild(element("p", { lang: language, style: "margin:0 0 0.5rem" }, texts.nothingKept[language]));
+    dismiss.addEventListener("click", () => {
+      notice.setAttribute("style", "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap");
+      dismiss.remove();
+    });
+    notice.appendChild(dismiss);
+    document.body.prepend(notice);
+  }
+  await load();
+  const offer = () => document.querySelector?.("canvas") ? void window.setTimeout(offer, 30000) : window.fetch("/semio-documents", { method: "HEAD" }).then((response) => {
+    if (response.status === 200)
+      document.body.appendChild(element("a", { href: "/semio-documents", target: "_blank", rel: "noopener", style: `${box};right:0.5rem;font-size:12px` }, joined(texts.saved)));
+  }).catch(() => {});
+  if (kept)
+    window.setTimeout(offer, 45000);
+})(window, {"nothingKept":{"en":"This browser window keeps nothing. What you make here is lost when you close or reload the page, and documents saved earlier are not shown. Allow site data and leave private browsing, then reload.","de":"Dieses Browserfenster behält nichts. Was Sie hier erstellen, geht beim Schließen oder Neuladen der Seite verloren, und früher gespeicherte Dokumente werden nicht angezeigt. Erlauben Sie Websitedaten, verlassen Sie das private Surfen und laden Sie die Seite neu."},"dismiss":{"en":"Hide notice","de":"Hinweis ausblenden"},"saved":{"en":"A document does not open? Download the saved copies","de":"Ein Dokument lässt sich nicht öffnen? Gespeicherte Fassungen herunterladen"}}, () => import("/🧶️bundles/🚀️bootstrap-wGBec1Hp.js"));
+    </script>
+    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BRilwVOb.js">
+    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BOiCG_nt.js">
+    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BxDk5AB9.js">
+    <link rel="stylesheet" crossorigin href="/🧶️bundles/🎨️host-styles-Dse0_NjA.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>(function(){function reveal(){document.documentElement.dataset.semioStyled="ready"}var link=document.getElementById("semio-play-styles");if(link){if(link.sheet)reveal();else link.addEventListener("load",reveal,{once:true})}else{reveal()}setTimeout(reveal,8000)})();</script>
+  </body>
+</html>
