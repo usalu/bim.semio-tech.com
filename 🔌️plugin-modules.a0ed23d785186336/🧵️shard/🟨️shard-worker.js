@@ -482,7 +482,7 @@ async function closeOriginalActor(actorId, activationGeneration) {
   } catch (failure) {
     closed = { operation: actor.api.originalSource.operation, generation: actor.api.originalSource.generation, sourceClosed: false };
   }
-  if (closed.sourceClosed === true) {
+  if (closed.sourceClosed === true || actor.trapped) {
     if (actors.get(actorId) === actor) { actors.delete(actorId); grantedBudgets.delete(actorId); }
     coreModules.release(coreModuleHolder(actorId, activationGeneration));
   }
@@ -533,6 +533,14 @@ function retryableLifecycleTurn(error, events, commandPage) {
   return (commandPage === undefined || commandPage === null) && Array.isArray(events) && events.length <= 1 && events.every((entry) => entry && LIFECYCLE_TURN_EVENT_KINDS.includes(entry.kind));
 }
 
+const isGuestTrap = function (error) {
+  let value = error;
+  for (let depth = 0; value && typeof value === "object" && depth < 8; depth += 1) {
+    if (value.constructor?.name === "RuntimeError") return true;
+    value = value.cause;
+  }
+  return false;
+};
 self.addEventListener("message", async (event) => {
   // ⏱️ FIRST statement of the handler: everything after it is already this worker's own cost, and
   // `postedAtEpochMs` − this instant is the post crossing nobody could see from outside (the CDP
@@ -774,6 +782,10 @@ self.addEventListener("message", async (event) => {
       : undefined;
     if (terminalActor) requestActor.terminalPoll = true;
     replyError(requestId, error, msg.events, retryableLifecycle, terminalActor);
+    if ((terminalActor || isGuestTrap(error) || (!requestActor?.disposeRequested && requestActor?.api.originalSource?.nativeRefusal !== undefined)) && requestActor && actors.get(actorId) === requestActor && !requestActor.trapped) {
+      requestActor.trapped = true;
+      self.postMessage({ kind: "trap", actorId, activationGeneration: requestActor.activationGeneration, message: String(error.message) });
+    }
     const traced = actors.get(actorId);
     if (!retryableLifecycle && typeof traced?.api?.guestTrace === "function") {
       const trace = traced.api.guestTrace();

@@ -4,9 +4,9 @@
   "packageId": "semio:bim",
   "profile": "prototype",
   "target": "wasm32-wasip2",
-  "wasmSha256": "6b04f8380c92bda9929ecbf726bb5ec6f9fb78b772c25bcc5f682a7bbb702ee0",
-  "wasmBytes": 214765490,
-  "semanticDescriptorSha256": "92e456ec2a94741f6c94f702bb6e4f19cf7e639f9c78b13bed7e4e95c178fe5a",
+  "wasmSha256": "9558d1d70d9699905dcf1bd1dcb9ba17f8e156a3c0b0c2b5e7ed5e1d683e34bf",
+  "wasmBytes": 218079911,
+  "semanticDescriptorSha256": "9fd276b6fdb66fe852b80917348b361f9dcec4a6900c6703f9c00cc62a9d18ae",
   "toolchain": "rustc 1.99.0-nightly (9f36de775bc636c8e88c31a173c2bcb6995956a0)",
   "sourceTreeDigest": "ac5ce3db54212672c59f859655653f8845e45c0a34c784ef2297d8a83dfa72de",
   "provenanceSha256": "2a3d957af047760746c947d092a8d01a7a8917098f4c4e37eb8dbcff368327ad"

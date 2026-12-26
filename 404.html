@@ -11,12 +11,22 @@
     <script>(function(){var d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");var a=null;try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(g&&g.version===1&&g.events&&g.events.length){for(var i=0;i<g.events.length;i++){var e=g.events[i];if(e&&e.mutation==="setAppearance")a=e.appearance||null}}}catch(e){}var dark=a==="dark"||(a!=="light"&&m.matches);d.classList.toggle("dark",dark);d.dataset.uiAppearance=dark?"dark":"light";d.style.colorScheme=dark?"dark":"light";if(document.body){document.body.style.colorScheme=dark?"dark":"light";document.body.style.backgroundColor=dark?"#001117":"#f7f3e3";document.body.style.color=dark?"#f7f3e3":"#001117";}})();</script>
     <script>(function(){try{var c=JSON.parse(localStorage.getItem("semio.os.config")||"null");var l=c&&c.preferences&&c.preferences["os.config.ui-preferences"];var g=l?JSON.parse(l):null;if(!g||g.version!==1||!g.events)return;var id=null,themes={};for(var i=0;i<g.events.length;i++){var e=g.events[i];if(!e)continue;if(e.mutation==="setTheme")id=e.themeId||null;if(e.mutation==="setCustomTheme"){if(e.theme)themes[e.themeId]=e.theme;else delete themes[e.themeId]}}var stored=id?themes[id]:null;var t=stored&&stored.config;if(!t||!t.colors)return;var d=document.documentElement;var dark=d.classList.contains("dark");for(var k in t.colors){d.style.setProperty("--color-"+k.replace(/_/g,"-"),t.colors[k])}if(t.spacing)for(var s in t.spacing){d.style.setProperty("--spacing-"+s.replace(/_/g,"-"),t.spacing[s])}d.dataset.uiTheme=id;var appearance=t.appearances&&t.appearances[dark?"dark":"light"];var chrome=appearance&&appearance.chrome;function resolveSimple(ref){return ref&&ref.token&&t.colors[ref.token]?t.colors[ref.token]:undefined}var base=chrome&&resolveSimple(chrome.base);var fg=chrome&&resolveSimple(chrome.foreground);if(document.body){if(base)document.body.style.backgroundColor=base;if(fg)document.body.style.color=fg}}catch(e){}})();</script>
     <script type="module">
-      await (async function startPage(window, texts, load) {
+      await (async function startPage(window, texts, load, fetchFirst, trees = []) {
   const { navigator, document, location, console } = window, store = navigator.serviceWorker, within = (promise) => Promise.race([promise, new Promise((resolve) => window.setTimeout(resolve, 4000))]);
   if (store)
     try {
-      await store.register("/storage-worker.js", { scope: "/" });
+      const registration = await store.register("/storage-worker.js", { scope: "/" });
       await within(store.ready);
+      const knows = () => new Promise((resolve) => {
+        const channel = new window.MessageChannel;
+        channel.port1.onmessage = (reply) => resolve(trees.every((tree) => reply.data.includes(tree)));
+        store.controller.postMessage("semio.release", [channel.port2]);
+      });
+      if (trees.length && store.controller && !await within(knows())) {
+        const changed = new Promise((resolve) => store.addEventListener("controllerchange", resolve, { once: !0 }));
+        await within(Promise.resolve(registration?.update?.()).catch(() => {}));
+        await within(changed);
+      }
       navigator.storage?.persist?.().catch(() => {});
       if (!store.controller)
         await within(new Promise((resolve) => store.addEventListener("controllerchange", resolve, { once: !0 })));
@@ -53,19 +63,103 @@
     notice.appendChild(dismiss);
     document.body.prepend(notice);
   }
+  const loaded = await fetchFirst?.(window, texts.loading, languages, kept);
   await load();
+  loaded?.();
   const offer = () => document.querySelector?.("canvas") ? void window.setTimeout(offer, 30000) : window.fetch("/semio-documents", { method: "HEAD" }).then((response) => {
     if (response.status === 200)
       document.body.appendChild(element("a", { href: "/semio-documents", target: "_blank", rel: "noopener", style: `${box};right:0.5rem;font-size:12px` }, joined(texts.saved)));
   }).catch(() => {});
   if (kept)
     window.setTimeout(offer, 45000);
-})(window, {"nothingKept":{"en":"This browser window keeps nothing. What you make here is lost when you close or reload the page, and documents saved earlier are not shown. Allow site data and leave private browsing, then reload.","de":"Dieses Browserfenster behält nichts. Was Sie hier erstellen, geht beim Schließen oder Neuladen der Seite verloren, und früher gespeicherte Dokumente werden nicht angezeigt. Erlauben Sie Websitedaten, verlassen Sie das private Surfen und laden Sie die Seite neu."},"dismiss":{"en":"Hide notice","de":"Hinweis ausblenden"},"saved":{"en":"A document does not open? Download the saved copies","de":"Ein Dokument lässt sich nicht öffnen? Gespeicherte Fassungen herunterladen"}}, () => import("/🧶️bundles/🚀️bootstrap-wGBec1Hp.js"));
+})(window, {"nothingKept":{"en":"This browser window keeps nothing. What you make here is lost when you close or reload the page, and documents saved earlier are not shown. Allow site data and leave private browsing, then reload.","de":"Dieses Browserfenster behält nichts. Was Sie hier erstellen, geht beim Schließen oder Neuladen der Seite verloren, und früher gespeicherte Dokumente werden nicht angezeigt. Erlauben Sie Websitedaten, verlassen Sie das private Surfen und laden Sie die Seite neu."},"dismiss":{"en":"Hide notice","de":"Hinweis ausblenden"},"saved":{"en":"A document does not open? Download the saved copies","de":"Ein Dokument lässt sich nicht öffnen? Gespeicherte Fassungen herunterladen"},"loading":{"title":{"en":"Loading the BIM editor","de":"Der BIM-Editor wird geladen"},"amount":{"en":"{done} MB of {total} MB","de":"{done} MB von {total} MB"},"starting":{"en":"Starting the editor…","de":"Der Editor wird gestartet…"},"broken":{"en":"The connection broke off. What has already arrived is kept.","de":"Die Verbindung ist abgebrochen. Bereits Geladenes bleibt erhalten."},"again":{"en":"Try again","de":"Erneut versuchen"}}}, () => import("/🧶️bundles.86c34ddd40552fcd/🚀️bootstrap-B9BE_U-d.js"), (window, texts, languages, kept) => (async function fetchFirst(window, texts, languages, kept, files, stall = 30000) {
+  const { document, location } = window;
+  if (!files.length)
+    return;
+  const element = (tag, attributes, text) => {
+    const made = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes))
+      made.setAttribute(name, value);
+    if (text !== void 0)
+      made.textContent = text;
+    return made;
+  }, joined = (copy, values = {}) => languages.map((language) => copy[language].replace(/\{(\w+)\}/g, (_, name) => new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(values[name]))).join(" \xB7 "), panel = element("div", { id: "semio-loading", style: "position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;padding:1rem;box-sizing:border-box;text-align:center;background:Canvas;color:CanvasText;font:16px/1.4 system-ui,sans-serif" }), bar = element("div", { role: "progressbar", "aria-label": joined(texts.title), style: "width:min(24rem,100%);height:0.75rem;border:2px solid CanvasText;box-sizing:border-box" }), fill = element("div", { style: "height:100%;width:0;background:CanvasText" }), status = element("p", { style: "margin:0;font-variant-numeric:tabular-nums" });
+  for (const language of languages)
+    panel.appendChild(element("p", { lang: language, style: "margin:0;font-weight:600" }, texts.title[language]));
+  bar.appendChild(fill);
+  panel.appendChild(bar);
+  panel.appendChild(status);
+  document.body.appendChild(panel);
+  const total = files.reduce((sum, file) => sum + file.wire, 0), share = new Map, show = () => {
+    const done = files.reduce((sum, file) => sum + (share.get(file.path) ?? 0) * file.wire, 0), percent = Math.floor(done / total * 100), text = `${percent} % \xB7 ${joined(texts.amount, { done: done / 1e6, total: total / 1e6 })}`;
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-valuenow", String(percent));
+    bar.setAttribute("aria-valuetext", text);
+    fill.setAttribute("style", `height:100%;width:${percent}%;background:CanvasText`);
+    status.textContent = text;
+  }, one = async (file, broken) => {
+    const stop = new window.AbortController, abort = () => stop.abort();
+    broken.addEventListener("abort", abort);
+    let timer = window.setTimeout(abort, stall);
+    try {
+      const reply = await window.fetch(file.path, { signal: stop.signal });
+      if (!reply.ok)
+        throw Object.assign(Error(`${reply.status} ${file.path}`), { gone: !0 });
+      const reader = reply.body.getReader();
+      for (let got = 0;; ) {
+        const { done, value } = await reader.read();
+        window.clearTimeout(timer);
+        if (done)
+          break;
+        timer = window.setTimeout(abort, stall);
+        got += value.length;
+        share.set(file.path, Math.min(got / file.size, 1));
+        show();
+      }
+      share.set(file.path, 1);
+      show();
+    } finally {
+      window.clearTimeout(timer);
+      broken.removeEventListener("abort", abort);
+    }
+  };
+  while (kept) {
+    const broken = new window.AbortController, queue = files.filter((file) => share.get(file.path) !== 1);
+    show();
+    try {
+      await Promise.all(Array.from({ length: 6 }, async () => {
+        for (let file;file = queue.shift(); )
+          await one(file, broken.signal);
+      }));
+      break;
+    } catch (error) {
+      broken.abort();
+      window.console.error("[site] loading broke off", error);
+      const alert = element("div", { role: "alert" }), again = element("button", { type: "button", style: "font:inherit;padding:0.5rem 1rem" }, joined(texts.again));
+      for (const language of languages)
+        alert.appendChild(element("p", { lang: language, style: "margin:0 0 0.5rem" }, texts.broken[language]));
+      alert.appendChild(again);
+      panel.appendChild(alert);
+      again.focus?.();
+      await new Promise((resolve) => again.addEventListener("click", resolve, { once: !0 }));
+      if (error.gone)
+        return location.reload();
+      alert.remove();
+    }
+  }
+  status.textContent = joined(texts.starting);
+  for (const name of ["aria-valuenow", "aria-valuetext"])
+    bar.removeAttribute(name);
+  bar.setAttribute("aria-valuetext", joined(texts.starting));
+  fill.setAttribute("style", "height:100%;width:100%;background:CanvasText;opacity:0.5");
+  return () => {
+    const until = Date.now() + 90000, leave = () => document.querySelector("[data-semio-os-ready]") || Date.now() > until ? panel.remove() : void window.setTimeout(leave, 200);
+    leave();
+  };
+})(window, texts, languages, kept, [{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/semio_hub_bim_component.core.wasm.gz.bin","size":35313342,"wire":35313342},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/semio_hub_bim_component.core2.wasm.gz.bin","size":559,"wire":559},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/semio_hub_bim_component.core3.wasm.gz.bin","size":336,"wire":336},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/semio_hub_bim_component.js","size":832928,"wire":81444},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/🌉️bridge.js","size":62300,"wire":14733},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/🟨️.js","size":9688,"wire":3056},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/🔣️.json","size":1076158,"wire":89083},{"path":"/🔌️plugin-modules.a0ed23d785186336/🏬️bim/🧾️receipt.json","size":626,"wire":418},{"path":"/🔌️plugin-modules.a0ed23d785186336/🧵️shard/🟨️shard-worker.js","size":50878,"wire":16884},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🔤️guestslim-typst-fonts.bin","size":20,"wire":20},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/cli.js","size":4814,"wire":1438},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/clocks.js","size":1737,"wire":661},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/common.js","size":608,"wire":337},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/config.js","size":112,"wire":95},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/environment.js","size":463,"wire":239},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/io.js","size":10836,"wire":2255},{"path":"/🔌️plugin-modules.a0ed23d785186336/🪞️vendor/🤝️bytecode-alliance/🪟️preview2-shim/random.js","size":1942,"wire":618},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-BOiCG_nt.js","size":4924,"wire":1903},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-BRilwVOb.js","size":66510,"wire":21972},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-BxDk5AB9.js","size":8833,"wire":3374},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-CKFsfaqw.js","size":8758,"wire":3744},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-Du2o-Mdz.js","size":42028,"wire":12145},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-Dzhpum3c.js","size":6557770,"wire":1812736},{"path":"/🧶️bundles.86c34ddd40552fcd/🟦️-SxuD-EZ_.css","size":18596,"wire":3072},{"path":"/🧶️bundles.86c34ddd40552fcd/🎨️host-styles-3r4F8T3P.css","size":343831,"wire":45150},{"path":"/🧶️bundles.86c34ddd40552fcd/🚀️bootstrap-B9BE_U-d.js","size":110966,"wire":12881},{"path":"/🧶️bundles.86c34ddd40552fcd/katex-HP8lGamR.js","size":261313,"wire":78347},{"path":"/🧶️bundles.86c34ddd40552fcd/katex-BkQ6xWEF.css","size":31601,"wire":8117},{"path":"/🧶️bundles.86c34ddd40552fcd/🧵️backbone-worker-BWceG4eV.js","size":1020400,"wire":256656}]), ["/🔌️plugin-modules.a0ed23d785186336/","/renderer-modules.669a7e8bb6c34cb8/","/🖼️assets.15d3034b20842352/","/🧶️bundles.86c34ddd40552fcd/"]);
     </script>
-    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BRilwVOb.js">
-    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BOiCG_nt.js">
-    <link rel="modulepreload" crossorigin href="/🧶️bundles/🟦️-BxDk5AB9.js">
-    <link rel="stylesheet" crossorigin href="/🧶️bundles/🎨️host-styles-Dse0_NjA.css">
+    <link rel="stylesheet" crossorigin href="/🧶️bundles.86c34ddd40552fcd/🎨️host-styles-3r4F8T3P.css">
   </head>
   <body>
     <div id="root"></div>

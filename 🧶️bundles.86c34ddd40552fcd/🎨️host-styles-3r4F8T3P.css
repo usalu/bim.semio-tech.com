@@ -603,29 +603,29 @@
     --color-removed: var(--destructive-border);
     --color-changed-selected: var(--accent);
     --color-changed-hovered: var(--accent-secondary);
-    --cursor-default: url("/🖼️assets/👆️cursor/🖱️default/☀️light.svg") 0 0, default;
-    --cursor-pointer: url("/🖼️assets/👆️cursor/👆️pointer/☀️light.svg") 0 0, pointer;
-    --cursor-grab: url("/🖼️assets/👆️cursor/✋️grab/☀️light.svg") 0 0, grab;
-    --cursor-grabbing: url("/🖼️assets/👆️cursor/✊️grabbing/☀️light.svg") 0 0, grabbing;
-    --cursor-ew-resize: url("/🖼️assets/👆️cursor/↔️ew-resize/☀️light.svg") 16 2, ew-resize;
-    --cursor-col-resize: url("/🖼️assets/👆️cursor/↔️ew-resize/☀️light.svg") 16 2, col-resize;
-    --cursor-ns-resize: url("/🖼️assets/👆️cursor/↕️ns-resize/☀️light.svg") 2 16, ns-resize;
-    --cursor-nesw-resize: url("/🖼️assets/👆️cursor/↗️nesw-resize/🌙️dark.svg") 16 16, nesw-resize;
-    --cursor-nwse-resize: url("/🖼️assets/👆️cursor/↘️nwse-resize/☀️light.svg") 16 16, nwse-resize;
-    --cursor-move: url("/🖼️assets/👆️cursor/🧭️move/✏️light-source.svg") 16 16, move;
-    --cursor-crosshair: url("/🖼️assets/👆️cursor/🎯️crosshair/☀️light.svg") 0 0, crosshair;
-    --cursor-crosshair-centered: url("/🖼️assets/👆️cursor/🎯️crosshair/☀️light.svg") 16 16, crosshair;
-    --cursor-selectable: url("/🖼️assets/👆️cursor/☑️selectable/☀️light.svg") 0 0, pointer;
-    --cursor-foldable: url("/🖼️assets/👆️cursor/🪭️foldable/☀️light.svg") 0 0, pointer;
+    --cursor-default: url("/🖼️assets.15d3034b20842352/👆️cursor/🖱️default/☀️light.svg") 0 0, default;
+    --cursor-pointer: url("/🖼️assets.15d3034b20842352/👆️cursor/👆️pointer/☀️light.svg") 0 0, pointer;
+    --cursor-grab: url("/🖼️assets.15d3034b20842352/👆️cursor/✋️grab/☀️light.svg") 0 0, grab;
+    --cursor-grabbing: url("/🖼️assets.15d3034b20842352/👆️cursor/✊️grabbing/☀️light.svg") 0 0, grabbing;
+    --cursor-ew-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↔️ew-resize/☀️light.svg") 16 2, ew-resize;
+    --cursor-col-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↔️ew-resize/☀️light.svg") 16 2, col-resize;
+    --cursor-ns-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↕️ns-resize/☀️light.svg") 2 16, ns-resize;
+    --cursor-nesw-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↗️nesw-resize/🌙️dark.svg") 16 16, nesw-resize;
+    --cursor-nwse-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↘️nwse-resize/☀️light.svg") 16 16, nwse-resize;
+    --cursor-move: url("/🖼️assets.15d3034b20842352/👆️cursor/🧭️move/✏️light-source.svg") 16 16, move;
+    --cursor-crosshair: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/☀️light.svg") 0 0, crosshair;
+    --cursor-crosshair-centered: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/☀️light.svg") 16 16, crosshair;
+    --cursor-selectable: url("/🖼️assets.15d3034b20842352/👆️cursor/☑️selectable/☀️light.svg") 0 0, pointer;
+    --cursor-foldable: url("/🖼️assets.15d3034b20842352/👆️cursor/🪭️foldable/☀️light.svg") 0 0, pointer;
     --cursor-help: help;
-    --cursor-not-allowed: url("/🖼️assets/👆️cursor/🚫️not-allowed/☀️light.svg") 0 0, not-allowed;
+    --cursor-not-allowed: url("/🖼️assets.15d3034b20842352/👆️cursor/🚫️not-allowed/☀️light.svg") 0 0, not-allowed;
     --cursor-text: text;
-    --cursor-ghost-default: url("/🖼️assets/👆️cursor/🖱️default/☀️light.svg");
-    --cursor-ghost-pointer: url("/🖼️assets/👆️cursor/👆️pointer/☀️light.svg");
-    --cursor-ghost-grab: url("/🖼️assets/👆️cursor/✋️grab/☀️light.svg");
-    --cursor-ghost-grabbing: url("/🖼️assets/👆️cursor/✊️grabbing/☀️light.svg");
-    --cursor-ghost-crosshair: url("/🖼️assets/👆️cursor/🎯️crosshair/☀️light.svg");
-    --cursor-ghost-move: url("/🖼️assets/👆️cursor/🧭️move/✏️light-source.svg");
+    --cursor-ghost-default: url("/🖼️assets.15d3034b20842352/👆️cursor/🖱️default/☀️light.svg");
+    --cursor-ghost-pointer: url("/🖼️assets.15d3034b20842352/👆️cursor/👆️pointer/☀️light.svg");
+    --cursor-ghost-grab: url("/🖼️assets.15d3034b20842352/👆️cursor/✋️grab/☀️light.svg");
+    --cursor-ghost-grabbing: url("/🖼️assets.15d3034b20842352/👆️cursor/✊️grabbing/☀️light.svg");
+    --cursor-ghost-crosshair: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/☀️light.svg");
+    --cursor-ghost-move: url("/🖼️assets.15d3034b20842352/👆️cursor/🧭️move/✏️light-source.svg");
   }
 
   :root * {
@@ -2782,6 +2782,10 @@
     min-height: 24rem;
   }
 
+  .min-h-\[var\(--panel-header-height\)\] {
+    min-height: var(--panel-header-height);
+  }
+
   .min-h-\[var\(--tree-row-min-height\,var\(--tree-row-height\)\)\] {
     min-height: var(--tree-row-min-height, var(--tree-row-height));
   }
@@ -3365,6 +3369,10 @@
 
   .animate-spin {
     animation: var(--animate-spin);
+  }
+
+  .cursor-auto {
+    cursor: auto;
   }
 
   .cursor-cell {
@@ -4019,7 +4027,17 @@
     background-color: var(--active-base);
   }
 
-  .bg-background, .bg-background\/80 {
+  .bg-background, .bg-background\/40 {
+    background-color: var(--base);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-background\/40 {
+      background-color: color-mix(in oklab, var(--base) 40%, transparent);
+    }
+  }
+
+  .bg-background\/80 {
     background-color: var(--base);
   }
 
@@ -6464,7 +6482,7 @@
 
 @font-face {
   font-family: Anta;
-  src: url("/🖼️assets/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🚀️anta/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6472,7 +6490,7 @@
 
 @font-face {
   font-family: Anta Extended;
-  src: url("/🖼️assets/🔤️fonts/🚀️anta/➕️latin-ext/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🚀️anta/➕️latin-ext/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6480,7 +6498,7 @@
 
 @font-face {
   font-family: Anta Math;
-  src: url("/🖼️assets/🔤️fonts/🚀️anta/🧮️math/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🚀️anta/🧮️math/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6488,7 +6506,7 @@
 
 @font-face {
   font-family: Anta Symbols;
-  src: url("/🖼️assets/🔤️fonts/🚀️anta/🔣️symbols/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🚀️anta/🔣️symbols/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6496,7 +6514,7 @@
 
 @font-face {
   font-family: Kelly Slab;
-  src: url("/🖼️assets/🔤️fonts/🧱️kelly-slab/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🧱️kelly-slab/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6504,7 +6522,7 @@
 
 @font-face {
   font-family: Kelly Slab Extended;
-  src: url("/🖼️assets/🔤️fonts/🧱️kelly-slab/➕️latin-ext/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🧱️kelly-slab/➕️latin-ext/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6512,7 +6530,7 @@
 
 @font-face {
   font-family: Kelly Slab Cyrillic;
-  src: url("/🖼️assets/🔤️fonts/🧱️kelly-slab/🪆️cyrillic/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/🧱️kelly-slab/🪆️cyrillic/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6520,7 +6538,7 @@
 
 @font-face {
   font-family: Share Tech Mono;
-  src: url("/🖼️assets/🔤️fonts/⌨️share-tech-mono/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/⌨️share-tech-mono/🏛️latin/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6528,7 +6546,7 @@
 
 @font-face {
   font-family: Noto Emoji;
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🌐️complete/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🌐️complete/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6536,7 +6554,7 @@
 
 @font-face {
   font-family: "Noto Emoji 0";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🌍️regions/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🌍️regions/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6544,7 +6562,7 @@
 
 @font-face {
   font-family: "Noto Emoji 1";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🚩️flags/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🚩️flags/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6552,7 +6570,7 @@
 
 @font-face {
   font-family: "Noto Emoji 2";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🔣️symbols/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🔣️symbols/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6560,7 +6578,7 @@
 
 @font-face {
   font-family: "Noto Emoji 3";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🧰️objects/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🧰️objects/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6568,7 +6586,7 @@
 
 @font-face {
   font-family: "Noto Emoji 4";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🎯️activities/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🎯️activities/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6576,7 +6594,7 @@
 
 @font-face {
   font-family: "Noto Emoji 5";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🧳️travel/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🧳️travel/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6584,7 +6602,7 @@
 
 @font-face {
   font-family: "Noto Emoji 6";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🍽️food/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🍽️food/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6592,7 +6610,7 @@
 
 @font-face {
   font-family: "Noto Emoji 7";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🌿️nature/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🌿️nature/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6600,7 +6618,7 @@
 
 @font-face {
   font-family: "Noto Emoji 8";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🧑️people/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🧑️people/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6608,7 +6626,7 @@
 
 @font-face {
   font-family: "Noto Emoji 9";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/😀️faces/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/😀️faces/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6616,7 +6634,7 @@
 
 @font-face {
   font-family: "Noto Emoji 10";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🔗️joined-forms/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🔗️joined-forms/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6624,7 +6642,7 @@
 
 @font-face {
   font-family: "Noto Emoji 11";
-  src: url("/🖼️assets/🔤️fonts/😀️noto-emoji/🪉️supplement/📖️regular/🗜️compressed.woff2") format("woff2");
+  src: url("/🖼️assets.15d3034b20842352/🔤️fonts/😀️noto-emoji/🪉️supplement/📖️regular/🗜️compressed.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -6890,27 +6908,27 @@
   --element-base: var(--color-gray);
   --element-window: var(--color-gray);
   --element-panel: var(--color-gray-600);
-  --cursor-default: url("/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg") 0 0, default;
-  --cursor-pointer: url("/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg") 0 0, pointer;
-  --cursor-grab: url("/🖼️assets/👆️cursor/✋️grab/🌙️dark.svg") 0 0, grab;
-  --cursor-grabbing: url("/🖼️assets/👆️cursor/✊️grabbing/☀️light.svg") 0 0, grabbing;
-  --cursor-ew-resize: url("/🖼️assets/👆️cursor/↔️ew-resize/🌙️dark.svg") 16 2, ew-resize;
-  --cursor-col-resize: url("/🖼️assets/👆️cursor/↔️ew-resize/🌙️dark.svg") 16 2, col-resize;
-  --cursor-ns-resize: url("/🖼️assets/👆️cursor/↕️ns-resize/🌙️dark.svg") 2 16, ns-resize;
-  --cursor-nesw-resize: url("/🖼️assets/👆️cursor/↗️nesw-resize/🌙️dark.svg") 16 16, nesw-resize;
-  --cursor-nwse-resize: url("/🖼️assets/👆️cursor/↘️nwse-resize/🌙️dark.svg") 16 16, nwse-resize;
-  --cursor-move: url("/🖼️assets/👆️cursor/🧭️move/🌙️dark.svg") 16 16, move;
-  --cursor-crosshair: url("/🖼️assets/👆️cursor/🎯️crosshair/🌙️dark.svg") 0 0, crosshair;
-  --cursor-crosshair-centered: url("/🖼️assets/👆️cursor/🎯️crosshair/🌙️dark.svg") 16 16, crosshair;
-  --cursor-selectable: url("/🖼️assets/👆️cursor/☑️selectable/🌙️dark.svg") 0 0, pointer;
-  --cursor-foldable: url("/🖼️assets/👆️cursor/🪭️foldable/🌙️dark.svg") 0 0, pointer;
-  --cursor-not-allowed: url("/🖼️assets/👆️cursor/🚫️not-allowed/🌙️dark.svg") 0 0, not-allowed;
-  --cursor-ghost-default: url("/🖼️assets/👆️cursor/🖱️default/🌙️dark.svg");
-  --cursor-ghost-pointer: url("/🖼️assets/👆️cursor/👆️pointer/🖋️dark-source.svg");
-  --cursor-ghost-grab: url("/🖼️assets/👆️cursor/✋️grab/🌙️dark.svg");
-  --cursor-ghost-grabbing: url("/🖼️assets/👆️cursor/✊️grabbing/☀️light.svg");
-  --cursor-ghost-crosshair: url("/🖼️assets/👆️cursor/🎯️crosshair/🌙️dark.svg");
-  --cursor-ghost-move: url("/🖼️assets/👆️cursor/🧭️move/🌙️dark.svg");
+  --cursor-default: url("/🖼️assets.15d3034b20842352/👆️cursor/🖱️default/🌙️dark.svg") 0 0, default;
+  --cursor-pointer: url("/🖼️assets.15d3034b20842352/👆️cursor/👆️pointer/🖋️dark-source.svg") 0 0, pointer;
+  --cursor-grab: url("/🖼️assets.15d3034b20842352/👆️cursor/✋️grab/🌙️dark.svg") 0 0, grab;
+  --cursor-grabbing: url("/🖼️assets.15d3034b20842352/👆️cursor/✊️grabbing/☀️light.svg") 0 0, grabbing;
+  --cursor-ew-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↔️ew-resize/🌙️dark.svg") 16 2, ew-resize;
+  --cursor-col-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↔️ew-resize/🌙️dark.svg") 16 2, col-resize;
+  --cursor-ns-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↕️ns-resize/🌙️dark.svg") 2 16, ns-resize;
+  --cursor-nesw-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↗️nesw-resize/🌙️dark.svg") 16 16, nesw-resize;
+  --cursor-nwse-resize: url("/🖼️assets.15d3034b20842352/👆️cursor/↘️nwse-resize/🌙️dark.svg") 16 16, nwse-resize;
+  --cursor-move: url("/🖼️assets.15d3034b20842352/👆️cursor/🧭️move/🌙️dark.svg") 16 16, move;
+  --cursor-crosshair: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/🌙️dark.svg") 0 0, crosshair;
+  --cursor-crosshair-centered: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/🌙️dark.svg") 16 16, crosshair;
+  --cursor-selectable: url("/🖼️assets.15d3034b20842352/👆️cursor/☑️selectable/🌙️dark.svg") 0 0, pointer;
+  --cursor-foldable: url("/🖼️assets.15d3034b20842352/👆️cursor/🪭️foldable/🌙️dark.svg") 0 0, pointer;
+  --cursor-not-allowed: url("/🖼️assets.15d3034b20842352/👆️cursor/🚫️not-allowed/🌙️dark.svg") 0 0, not-allowed;
+  --cursor-ghost-default: url("/🖼️assets.15d3034b20842352/👆️cursor/🖱️default/🌙️dark.svg");
+  --cursor-ghost-pointer: url("/🖼️assets.15d3034b20842352/👆️cursor/👆️pointer/🖋️dark-source.svg");
+  --cursor-ghost-grab: url("/🖼️assets.15d3034b20842352/👆️cursor/✋️grab/🌙️dark.svg");
+  --cursor-ghost-grabbing: url("/🖼️assets.15d3034b20842352/👆️cursor/✊️grabbing/☀️light.svg");
+  --cursor-ghost-crosshair: url("/🖼️assets.15d3034b20842352/👆️cursor/🎯️crosshair/🌙️dark.svg");
+  --cursor-ghost-move: url("/🖼️assets.15d3034b20842352/👆️cursor/🧭️move/🌙️dark.svg");
   --info-bg: var(--color-dark-8-9);
   --info-foreground: var(--color-light);
   --info-border: var(--color-info);

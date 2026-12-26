@@ -12,8 +12,8 @@ const guestFaultError = function guestFaultError(bytes) {
   } catch {
     fault = { origin: "plugin", code: "plugin.guest-panic", message: "the guest reported an unreadable fault", params: { export: "none" }, retryable: !1 };
   }
-  const params = fault.params ?? {}, where = params.file ? ` at ${params.file}:${params.line ?? "?"}:${params.column ?? "?"}` : "", during = `${params.export ?? "none"}${params.event ? ` handling ${params.event}` : ""}`;
-  return Object.assign(Error(`${fault.code}: ${fault.message} (${during}${where})`), { fault });
+  const params = fault.params ?? {}, where = params.file ? ` at ${params.file}:${params.line ?? "?"}:${params.column ?? "?"}` : "", during = `${params.export ?? "none"}${params.event ? ` handling ${params.event}` : ""}`, trap = fault.code === "plugin.guest-panic" ? { cause: new WebAssembly.RuntimeError(fault.message) } : void 0;
+  return Object.assign(Error(`${fault.code}: ${fault.message} (${during}${where})`, trap), { fault });
 };
 
 export function createActorHost(actorId, activationGeneration) {
